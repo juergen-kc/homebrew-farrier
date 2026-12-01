@@ -17,6 +17,7 @@ jobs:
           TAPS="$(brew --repository)/Library/Taps/juergen-kc"
           mkdir -p "$TAPS"
           ln -sfn "$GITHUB_WORKSPACE" "$TAPS/homebrew-farrier"
+          brew trust juergen-kc/farrier   # Homebrew 6: non-official taps need explicit trust
       - name: brew style
         run: brew style juergen-kc/farrier
       - name: brew audit
