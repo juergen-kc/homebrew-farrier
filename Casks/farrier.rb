@@ -1,6 +1,6 @@
 cask "farrier" do
-  version "0.4.1"
-  sha256 "abc2c3ef1260c23de44ae6e5692e65dd439660e7d14039a4e48797f23d6ce551"
+  version "0.4.2"
+  sha256 "0f68731210f7b77f44f793028bfd70da35361b1ac47f896c9f8431c047562590"
 
   url "https://github.com/juergen-kc/farrier/releases/download/v#{version}/Farrier-#{version}.zip"
   name "Farrier"
@@ -27,8 +27,11 @@ cask "farrier" do
                           print_stderr: false
   end
 
+  # Unregisters the helper and deletes the approval key on `brew uninstall` only; on `brew upgrade` and
+  # `brew reinstall` it does nothing (`--homebrew`). Homebrew itself removes the app and the wrapper.
   uninstall script: {
     executable: "#{appdir}/Farrier.app/Contents/Resources/uninstall.sh",
+    args:       ["--homebrew"],
     sudo:       true,
   }
 
