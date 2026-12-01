@@ -1,6 +1,6 @@
 cask "farrier" do
-  version "0.4.0"
-  sha256 "8753e64a7f6b7862400bb99ec773cace13cae9610737fa0b004abf92bfcf6dca"
+  version "0.4.1"
+  sha256 "abc2c3ef1260c23de44ae6e5692e65dd439660e7d14039a4e48797f23d6ce551"
 
   url "https://github.com/juergen-kc/farrier/releases/download/v#{version}/Farrier-#{version}.zip"
   name "Farrier"
@@ -22,7 +22,9 @@ cask "farrier" do
   # Root-owned, so nothing running as the user can modify the app or the helper inside it.
   postflight_steps do
     set_ownership "Farrier.app", user: "root", group: "wheel", base: :appdir
-    run "/bin/launchctl", args: ["kickstart", "-k", "system/dev.farrier.helper"], sudo: true, must_succeed: false
+    # Restarts a running helper after an upgrade; on a first install there is none yet, so failure is expected.
+    run "/bin/launchctl", args: ["kickstart", "-k", "system/dev.farrier.helper"], sudo: true, must_succeed: false,
+                          print_stderr: false
   end
 
   uninstall script: {
