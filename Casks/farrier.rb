@@ -1,6 +1,6 @@
 cask "farrier" do
-  version "0.4.3"
-  sha256 "7db8cf0140ba05c41d11bdf7a1167eb225efeeb070c884f1da4d9564dc8dabda"
+  version "0.4.4"
+  sha256 "6f26e204234590a219801dff23bb919b3cab97fe7805c4d737b44124f3b465fc"
 
   url "https://github.com/juergen-kc/farrier/releases/download/v#{version}/Farrier-#{version}.zip"
   name "Farrier"
@@ -46,9 +46,11 @@ cask "farrier" do
         "~/Library/Logs/Farrier",
       ]
 
+  # Homebrew shows this after every install and upgrade; upgrades keep the helper's registration and the approval key.
   caveats <<~EOS
-    Then, as yourself:
+    After the first install, as yourself:
       farrier helper register   # allow Farrier in System Settings → General → Login Items
       farrier setup             # the approval key (an admin dialog appears)
+    Upgrades keep both; `farrier helper status` checks them.
   EOS
 end
