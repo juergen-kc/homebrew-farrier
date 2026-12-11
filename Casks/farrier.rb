@@ -1,6 +1,6 @@
 cask "farrier" do
-  version "0.5.0"
-  sha256 "ef95468f579d3c25108bcbc8fc1862bd97e8fbef65a36b80d2c2c652c1468bd5"
+  version "0.5.1"
+  sha256 "41d761a84ca1a0106ee63313e6bd372e6a90cac6009a0c59922256cb5c0db09e"
 
   url "https://github.com/juergen-kc/farrier/releases/download/v#{version}/Farrier-#{version}.zip"
   name "Farrier"
